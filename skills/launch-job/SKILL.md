@@ -29,8 +29,8 @@ is more than about twenty lines is the smell.
 ## Scaffold
 
 ```
-~/.claude/skills/launch-job/launch-job.sh setup --dir <path>     # foundations, idempotent
-~/.claude/skills/launch-job/launch-job.sh new <name> --repo <path> --command "<cmd>" \
+~/.agents/skills/launch-job/launch-job.sh setup --dir <path>     # foundations, idempotent
+~/.agents/skills/launch-job/launch-job.sh new <name> --repo <path> --command "<cmd>" \
     (--every <seconds> | --at HH:MM) [--notify --timeout <budget>] \
     [--preflight "<cmd>"] [--env NAME,NAME]
 ```

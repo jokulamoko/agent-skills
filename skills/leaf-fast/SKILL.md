@@ -27,7 +27,7 @@ one for it.
 2. Create the worktree with `/leaf`'s script — it is the one owner of this step:
 
    ```
-   ~/.claude/skills/leaf/leaf-setup.sh <prefix>/<task-slug>
+   ~/.agents/skills/leaf/leaf-setup.sh <prefix>/<task-slug>
    ```
 
    It infers the base from where you are, places the worktree at

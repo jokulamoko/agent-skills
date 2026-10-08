@@ -37,7 +37,7 @@ the parent worktree's branch for a sub-worktree. `leaf-setup.sh` recorded it at 
 never have to infer it:
 
 ```
-~/.claude/skills/lgtm/lgtm-land.sh base <branch>
+~/.agents/skills/lgtm/lgtm-land.sh base <branch>
 ```
 
 If that errors because no base was recorded, the worktree was not created by `leaf-setup.sh`.
@@ -65,7 +65,7 @@ explain why, and conclude it locally instead.
 4. Land it:
 
    ```
-   ~/.claude/skills/lgtm/lgtm-land.sh land <branch> -m "<summarising commit message>"
+   ~/.agents/skills/lgtm/lgtm-land.sh land <branch> -m "<summarising commit message>"
    ```
 
    This runs the gate, squash-merges into the base, pushes, then drops the leaf's database and
@@ -96,7 +96,7 @@ merges, so that if CI fails the worktree is still intact, with its database live
    worktree only:
 
    ```
-   ~/.claude/skills/lgtm/lgtm-land.sh teardown <branch>
+   ~/.agents/skills/lgtm/lgtm-land.sh teardown <branch>
    ```
 
    It asks `gh` whether the branch's PR is **merged** and refuses otherwise — a squash-merge gives

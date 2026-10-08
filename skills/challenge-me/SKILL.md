@@ -16,7 +16,7 @@ The whole value rests on the challenger being **impartial** — it must never se
 
 2. **Spawn the blind challenger.** Launch one sub-agent (`general-purpose`, or `Plan` if the solution is an implementation strategy) seeded with the problem brief from step 1 **and nothing about my solution**. Its mandate: understand the problem, then produce its own high-level solution with the reasoning behind it. Prime it against the principles in the root AGENTS.md (simplicity, resiliency, orthogonality). Do not leak my approach, my framing of the trade-offs, or hints at the answer I'm leaning toward — any of these re-infect it. It returns its solution to you, not to me.
 
-3. **Lay both solutions side by side and recommend.** Now surface my solution and the challenger's as genuine peers. Follow the **osusumewa** skill (`~/.claude/skills/osusumewa/SKILL.md`): name the axis they differ on, give each an impartial hearing, then close with an explicit おすすめ. The recommendation is free to be a **blend** — my structure with their error handling, their approach guarded by my constraint — when the synthesis genuinely beats either alone. Say why, and name what would flip it.
+3. **Lay both solutions side by side and recommend.** Now surface my solution and the challenger's as genuine peers. Follow the **osusumewa** skill (`~/.agents/skills/osusumewa/SKILL.md`): name the axis they differ on, give each an impartial hearing, then close with an explicit おすすめ. The recommendation is free to be a **blend** — my structure with their error handling, their approach guarded by my constraint — when the synthesis genuinely beats either alone. Say why, and name what would flip it.
 
 ## Boundaries
 

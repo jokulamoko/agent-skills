@@ -5,7 +5,7 @@ description: Drive a headless browser to screenshot and interact with a web page
 
 # Browser
 
-A headless-Chromium driver at `~/.claude/skills/browser/browser.mjs`. It runs **out of context**: the browser does the work, and only the artifacts you ask for — a PNG, computed styles — come back. This is the token-efficient way to give an agent eyes and hands on a page; nothing from intermediate page state enters the conversation unless you screenshot or extract it.
+A headless-Chromium driver at `~/.agents/skills/browser/browser.mjs`. It runs **out of context**: the browser does the work, and only the artifacts you ask for — a PNG, computed styles — come back. This is the token-efficient way to give an agent eyes and hands on a page; nothing from intermediate page state enters the conversation unless you screenshot or extract it.
 
 Two modes share one engine:
 
@@ -19,7 +19,7 @@ Playwright + Chromium are vendored in this skill folder (`npm install` + `npx pl
 ## Simple mode
 
 ```
-node ~/.claude/skills/browser/browser.mjs [path-or-url] [output] [flags]
+node ~/.agents/skills/browser/browser.mjs [path-or-url] [output] [flags]
 ```
 
 | Positional | Default | Meaning |
@@ -37,15 +37,15 @@ node ~/.claude/skills/browser/browser.mjs [path-or-url] [output] [flags]
 | `--styles ".a,.b"` | Print computed styles for these selectors as JSON |
 
 ```bash
-node ~/.claude/skills/browser/browser.mjs https://example.com /tmp/out.png --full-page
-node ~/.claude/skills/browser/browser.mjs /pages/about /tmp/out.png --base http://localhost:3000 --selector ".hero"
+node ~/.agents/skills/browser/browser.mjs https://example.com /tmp/out.png --full-page
+node ~/.agents/skills/browser/browser.mjs /pages/about /tmp/out.png --base http://localhost:3000 --selector ".hero"
 ```
 
 ## Steps mode
 
 ```bash
-node ~/.claude/skills/browser/browser.mjs --steps '<json-array>'      # inline
-node ~/.claude/skills/browser/browser.mjs --steps @/tmp/flow.json     # from a file
+node ~/.agents/skills/browser/browser.mjs --steps '<json-array>'      # inline
+node ~/.agents/skills/browser/browser.mjs --steps @/tmp/flow.json     # from a file
 ```
 
 The array is a sequence of **action objects**, run top to bottom in one session. Each object carries exactly one action key (plus modifiers). Relative `goto` targets resolve against `--base`.
@@ -69,7 +69,7 @@ The array is a sequence of **action objects**, run top to bottom in one session.
 Selectors are Playwright selectors, so `:has-text("...")` works:
 
 ```bash
-node ~/.claude/skills/browser/browser.mjs --steps '[
+node ~/.agents/skills/browser/browser.mjs --steps '[
   {"goto": "https://shop.example.com/products/widget"},
   {"click": "button:has-text(\"Add to cart\")"},
   {"wait": "#cart-drawer"},

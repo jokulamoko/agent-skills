@@ -57,9 +57,9 @@ Read the ones already here — `leaf-setup.sh`, `lgtm-land.sh`, `tdd-gate.py`, `
 
 ## Mechanics
 
-A skill is `.claude/skills/<name>/SKILL.md`; Claude Code and OpenCode both read it there, so a
-new skill needs no symlink and no config. Scripts sit beside it in the same directory and are
-invoked by absolute path (`~/.claude/skills/<name>/<script>`), so they work from any worktree.
+A skill is `~/.agents/skills/<name>/SKILL.md`; re-run `~/.agents/install-claude.sh` after adding
+one so Claude Code sees it. Scripts sit beside it in the same directory and are invoked by
+absolute path (`~/.agents/skills/<name>/<script>`), so they work from any worktree.
 
 **Skills do not compose, and personal beats project.** A project skill of the same name is
 *shadowed* by a personal one — silently, not merged. To let a project extend a generic skill,

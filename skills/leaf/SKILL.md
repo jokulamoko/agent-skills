@@ -37,7 +37,7 @@ over. But it shouldn't be always triggered; only run it when I ask for it.
    anywhere in the repo:
 
    ```
-   ~/.claude/skills/leaf/leaf-setup.sh <prefix>/<task-slug> [base]
+   ~/.agents/skills/leaf/leaf-setup.sh <prefix>/<task-slug> [base]
    ```
 
    Pass the base only when the task named one; omit it otherwise. Without it the script infers

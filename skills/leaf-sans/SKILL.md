@@ -38,7 +38,7 @@ over. But it shouldn't be always triggered; only run it when I ask for it.
    anywhere in the repo:
 
    ```
-   ~/.claude/skills/leaf/leaf-setup.sh <prefix>/<task-slug>
+   ~/.agents/skills/leaf/leaf-setup.sh <prefix>/<task-slug>
    ```
 
    It infers the base from where you are — local `main` in the main repo, the current branch's

@@ -83,8 +83,8 @@ live in X". It gets the contract; the shape of the solution is yours alone.
 ## 3 — Prove the gate
 
 ```
-~/.claude/skills/tdd/tdd-gate.py red <test-path>...    # new behaviour
-~/.claude/skills/tdd/tdd-gate.py pin <test-path>...    # refactor
+~/.agents/skills/tdd/tdd-gate.py red <test-path>...    # new behaviour
+~/.agents/skills/tdd/tdd-gate.py pin <test-path>...    # refactor
 ```
 
 Exit 0 or the step is not done. Four ways to fail, each a finding rather than an obstacle — the
@@ -124,7 +124,7 @@ after it is the change, and anyone can check it out and watch the gate go red.
 ## 6 — To green
 
 ```
-~/.claude/skills/tdd/tdd-gate.py green
+~/.agents/skills/tdd/tdd-gate.py green
 ```
 
 Implement, then run it. It re-runs the pinned node IDs and requires every one to pass, so
@@ -144,7 +144,7 @@ Every bug found after the anchor — by running the thing, by a reviewer, by not
 never returned — is its own `red` cycle:
 
 ```
-~/.claude/skills/tdd/tdd-gate.py red --add <test-path>
+~/.agents/skills/tdd/tdd-gate.py red --add <test-path>
 ```
 
 `--add` unions into the branch's existing pins rather than replacing them. Write the oracle item,

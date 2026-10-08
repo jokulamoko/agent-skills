@@ -8,8 +8,8 @@ description: Copy keys between .env files, or stub them into .env.example, witho
 You are **blind** to secret values. The script moves them; you only ever handle key names.
 
 ```
-~/.claude/skills/write-secret/write-secret.py <KEY[,KEY...]> --target <path> [--source <path>] [--overwrite]
-~/.claude/skills/write-secret/write-secret.py <KEY[,KEY...]> --source <path> --check
+~/.agents/skills/write-secret/write-secret.py <KEY[,KEY...]> --target <path> [--source <path>] [--overwrite]
+~/.agents/skills/write-secret/write-secret.py <KEY[,KEY...]> --source <path> --check
 ```
 
 - **Real target** (`.env`, `.env.local`, ...): `--source` required. Each key's value is copied
