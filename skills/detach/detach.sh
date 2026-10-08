@@ -52,12 +52,21 @@ _current_model() {  # engine
 # Deliberately no `activate`: the tab opens in the background so it never steals focus. If
 # the human is typing in another tab/app when this fires, an `activate` would yank focus and
 # their keystrokes could land in the new session and corrupt the seeded command.
+# Which terminal to open in. TERM_PROGRAM is unset in an agent's shell, so without a fallback
+# every detach from an agent opened Terminal.app windows beside the iTerm the human works in.
+_terminal_program() {
+  if [ -n "${TERM_PROGRAM:-}" ]; then printf '%s' "$TERM_PROGRAM"; return; fi
+  if [ "$(osascript -e 'application "iTerm" is running' 2>/dev/null)" = "true" ]; then
+    printf 'iTerm.app'
+  fi
+}
+
 _open_window() {  # dir cmd
   local dir="$1" cmd="$2"
   find "$LAUNCH_DIR" -name 'launch-*.sh' -mmin +60 -delete 2>/dev/null || true
   local launcher="$LAUNCH_DIR/launch-$$.sh"
   printf 'cd %q || return 1\n%s\n' "$dir" "$cmd" > "$launcher"
-  case "${TERM_PROGRAM:-}" in
+  case "$(_terminal_program)" in
     iTerm.app)
       osascript - "$launcher" <<'OSA'
 on run argv
