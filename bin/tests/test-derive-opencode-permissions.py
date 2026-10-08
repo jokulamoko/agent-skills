@@ -5,7 +5,7 @@ Every case here is a bug that actually escaped (2026-07-13) or a measured engine
 silently re-opens secrets if it regresses. Fast and deterministic -- no network, no opencode.
 The live behavioural proof (`skills/reflect/prove-permissions.sh`) is the integration counterpart.
 
-Run: python3 ~/.claude/bin/test-derive-opencode-permissions.py
+Run: python3 ~/.agents/bin/test-derive-opencode-permissions.py
 """
 
 import json
