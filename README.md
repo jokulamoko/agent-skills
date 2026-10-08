@@ -9,7 +9,8 @@ that for Claude Code, given it doesn't read `.agents/skills`.
 
 | Path | What |
 |---|---|
-| `AGENTS.md` | Global instructions: principles, development standards, conversation style. |
+| `AGENTS.md` | Global instructions: conversation style, and when to load the dev skills. |
+| `skills/general-dev`, `skills/python-dev` | Development principles and standards, loaded on demand. |
 | `skills/` | The skills. `SKILL.md` per skill, plus any scripts it owns. |
 | `bin/` | Shared scripts that belong to no single skill. |
 | `install-claude.sh` | Links `skills/` and `AGENTS.md` into `~/.claude`. |
@@ -28,8 +29,8 @@ becomes `~/.claude/CLAUDE.md`. Re-run after adding, renaming, or deleting a skil
 this repo are pruned. It refuses to replace a real file or directory, so anything Claude-only that
 already lives in `~/.claude` — `settings.json`, `skills/synced/` — is left untouched.
 
-Skills reference their own scripts as `~/.claude/skills/<name>/<script>`, which resolves through the
-symlink, so permission rules and hook commands keep working unchanged.
+Skills reference their own scripts as `~/.agents/skills/<name>/<script>` — the real path, the same
+for every agent. Permission rules and hook commands in `settings.json` use that path too.
 
 ## The leaf workflow
 
