@@ -13,8 +13,8 @@
 # Run from the main repo (exit the worktree first — this deletes it).
 #
 # Knows nothing about any database provider or test runner: the project declares both as make
-# targets, `db.drop` and `check`, and this probes for them. A missing `check` fails closed —
-# unverified work never lands by accident.
+# targets, `db.drop` and `check`. This probes for `check`, and leaves the database and worktree to
+# leaf-teardown.sh. A missing `check` fails closed — unverified work never lands by accident.
 #
 # Nothing is destroyed until the work is safely landed: verify, merge, push, and only then drop
 # the database and remove the worktree.
@@ -143,15 +143,7 @@ if [ "$mode" = land ]; then
 fi
 
 # Teardown only after the work is landed: a failure above leaves the worktree and its database
-# intact to fix in.
-if has_target "$worktree_path" db.drop; then
-  log "dropping database branch via 'make db.drop'"
-  run make -C "$worktree_path" db.drop "branch=$branch"
-else
-  log "no db.drop target — skipping database teardown (leaks a branch database if this project provisions one)"
-fi
-
-log "removing worktree $worktree_path"
-run git worktree remove "$worktree_path"
+# intact to fix in. leaf-teardown.sh owns how a leaf is taken down.
+run "$HOME/.agents/skills/leaf/leaf-teardown.sh" "$worktree_path"
 
 log "done"

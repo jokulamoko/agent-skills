@@ -61,6 +61,10 @@ over. But it shouldn't be always triggered; only run it when I ask for it.
    `.claude/worktrees/` relocates the permission root and so raises an approval prompt every
    single time; `name` goes through the hook and raises none.
 
+   To abandon a leaf, `~/.agents/skills/leaf/leaf-teardown.sh <worktree-path>` drops its
+   database and removes the worktree, keeping the branch. Claude Code runs it through the
+   `WorktreeRemove` hook when the session is deleted, so it is needed by hand only elsewhere.
+
 3. **Give the worktree its own database, if the project has per-branch databases.** How that is
    done is the project's business, not this skill's — check the repo for guidance. Drive the
    project's own audited command; never the database provider's CLI by hand. If the project
