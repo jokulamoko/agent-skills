@@ -29,15 +29,21 @@ wall between spike and real work explicit.
    use the dirtiest path to the answer. This is the *one* context where messy code is
    correct — the point is the finding, fast.
 
-4. **Keep it visibly disposable.** Put spike code somewhere clearly marked — a
-   `.spikes/` dir (or `.cache/` if that's the local convention) — never inline in the
-   real source tree where it can be mistaken for production. Per the once-off-scripts
-   rule, **date the top of the script** so it's auditable later.
+4. **Keep it visibly disposable.** Run
+   `~/.agents/skills/spike/spike-setup.sh <topic>` and put everything in the directory
+   it prints (`.spikes/{topic}/{date}/` in the main checkout, untracked). Never inline
+   in the real source tree where it can be mistaken for production. **Date the top of
+   the script** so it's auditable later.
+
+   The spike is read-only against tracked files, so working from main is safe. If the
+   question needs *editing* tracked source (patching a lib in the repo, say), stop —
+   that is the case for a worktree, so use `/leaf-fast` instead.
 
 5. **Report the finding, then decide the code's fate.** Lead with the answer to the
-   question, the evidence, and a recommendation. Then explicitly choose one:
-   - **Throw it away** — default. Delete it; the knowledge is the keeper.
-   - **Keep as reference** — leave it dated in `.spikes/`, clearly not production.
+   question, the evidence, and a recommendation; cite the `COMMIT` file in the spike
+   dir for what it ran against. Then explicitly choose one:
+   - **Throw it away** — default. `rm -rf` the spike dir; the knowledge is the keeper.
+   - **Keep as reference** — leave it in place under `.spikes/`, clearly not production.
    - **Promote** — rewrite it properly as real work (don't graduate spike code as-is;
      re-implement with tests, types, and care).
 
